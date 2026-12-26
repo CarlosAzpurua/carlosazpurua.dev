@@ -1,3 +1,4 @@
+import { useLang } from '../i18n'
 import styles from './Marquee.module.css'
 
 const ITEMS = [
@@ -7,13 +8,14 @@ const ITEMS = [
 ]
 
 export default function Marquee() {
+  const { t } = useLang()
   const doubled = [...ITEMS, ...ITEMS]
   return (
     <div className={styles.wrap}>
       <div className={styles.track}>
         {doubled.map((item, i) => (
           <span key={i} className={styles.item}>
-            <span className={styles.dot}>◆</span> {item}
+            <span className={styles.dot}>◆</span> {t(item)}
           </span>
         ))}
       </div>

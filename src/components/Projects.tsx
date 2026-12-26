@@ -1,3 +1,4 @@
+import { useLang } from '../i18n'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionHeader from './SectionHeader'
 import {
@@ -85,6 +86,7 @@ const PROJECTS: Project[] = [
 ]
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { t } = useLang()
   const { ref, visible } = useScrollReveal(0.08)
   return (
     <article
@@ -92,7 +94,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       className={`${styles.card} ${visible ? styles.visible : ''}`}
       style={{ transitionDelay: `${(index % 3) * 0.08}s` }}
     >
-      <a href={`https://${project.url}`} target="_blank" rel="noopener noreferrer" className={styles.link}>
+      <a href={`https://${project.url}`} target="_blank" rel="noopener noreferrer">
 
         <div className={styles.imgWrap}>
           <img src={project.img} alt={project.name} className={styles.img} />
@@ -112,11 +114,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
 
           <h3 className={styles.name}>{project.name}</h3>
-          <p className={styles.desc}>{project.desc}</p>
+          <p className={styles.desc}>{t(project.desc)}</p>
 
           <div className={styles.tags}>
-            {project.tags.map(t => (
-              <span key={t} className={styles.tag}>{t}</span>
+            {project.tags.map(tag => (
+              <span key={tag} className={styles.tag}>{t(tag)}</span>
             ))}
           </div>
         </div>

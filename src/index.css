@@ -24,17 +24,14 @@
   --bg:          #07080F;
   --bg2:         #0D0E1A;
   --bg3:         #12141F;
-  --bg4:         #1A1C2C;
 
   /* Borders */
   --border:      rgba(120, 130, 255, 0.1);
   --border-md:   rgba(120, 130, 255, 0.2);
-  --border-glow: rgba(120, 130, 255, 0.4);
 
   /* Text */
   --text:        #E8E6F0;
   --muted:       #BCBBC9;
-  --faint:       #2E3050;
 
   /* Brand accents */
   --violet:      #7B6FFF;
@@ -76,3 +73,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; font-family: inherit; border: none; background: none; }
 img { display: block; max-width: 100%; }
+
+/* Page-wide changes are uncovered by a circle (see i18n/reveal.ts) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

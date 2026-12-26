@@ -8,14 +8,20 @@ interface NeuralNode {
   phase: number
 }
 
-const NODE_COUNT = 90
+const CAMERA_DISTANCE = 10
+const FOV = 60
+// Half the height the camera sees where the nodes float
+const VIEW_Y = Math.tan((FOV / 2) * (Math.PI / 180)) * CAMERA_DISTANCE
+const MIN_SPREAD = 8
+const NODES_PER_UNIT = 90 / MIN_SPREAD
+const MAX_NODES = 240
 const CONNECTION_DISTANCE = 2.2
 const MOUSE_REPEL_RADIUS = 2.5
 const MOUSE_FORCE = 0.8
 
 export default function NeuralCanvas() {
   const mountRef = useRef<HTMLDivElement>(null)
-  const mouseRef = useRef({ x: 0, y: 0, nx: 0, ny: 0 })
+  const mouseRef = useRef({ nx: 0, ny: 0 })
   const frameRef = useRef<number>(0)
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
@@ -29,6 +35,12 @@ export default function NeuralCanvas() {
     const mount = mountRef.current
     if (!mount) return
 
+    // The network spreads past both edges, whatever the shape of the screen
+    const aspect = () => mount.clientWidth / mount.clientHeight
+    const spreadFor = (ratio: number) => Math.max(MIN_SPREAD, VIEW_Y * ratio * 1.12)
+    let spread = spreadFor(aspect())
+    const NODE_COUNT = Math.min(Math.round(NODES_PER_UNIT * spread), MAX_NODES)
+
     // ── Renderer ──────────────────────────────────────────
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -38,13 +50,13 @@ export default function NeuralCanvas() {
 
     // ── Scene & Camera ────────────────────────────────────
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(60, mount.clientWidth / mount.clientHeight, 0.1, 100)
-    camera.position.set(0, 0, 10)
+    const camera = new THREE.PerspectiveCamera(FOV, aspect(), 0.1, 100)
+    camera.position.set(0, 0, CAMERA_DISTANCE)
 
     // ── Nodes ─────────────────────────────────────────────
     const nodes: NeuralNode[] = Array.from({ length: NODE_COUNT }, () => {
       const pos = new THREE.Vector3(
-        (Math.random() - 0.5) * 16,
+        (Math.random() - 0.5) * 2 * spread,
         (Math.random() - 0.5) * 10,
         (Math.random() - 0.5) * 4
       )
@@ -136,8 +148,8 @@ export default function NeuralCanvas() {
       const t = clock.getElapsedTime()
 
       // Mouse world position
-      const mx = mouseRef.current.nx * 8
-      const my = mouseRef.current.ny * 5
+      const mx = mouseRef.current.nx * VIEW_Y * camera.aspect
+      const my = mouseRef.current.ny * VIEW_Y
 
       // Update nodes
       nodes.forEach((n, i) => {
@@ -149,8 +161,8 @@ export default function NeuralCanvas() {
         n.position.y += n.velocity.y
 
         // Wrap
-        if (n.position.x > 8) n.velocity.x *= -1
-        if (n.position.x < -8) n.velocity.x *= -1
+        if (n.position.x > spread) n.velocity.x = -Math.abs(n.velocity.x)
+        if (n.position.x < -spread) n.velocity.x = Math.abs(n.velocity.x)
         if (n.position.y > 5.5) n.velocity.y *= -1
         if (n.position.y < -5.5) n.velocity.y *= -1
 
@@ -233,7 +245,10 @@ export default function NeuralCanvas() {
     // ── Resize ────────────────────────────────────────────
     const onResize = () => {
       if (!mount) return
-      camera.aspect = mount.clientWidth / mount.clientHeight
+      camera.aspect = aspect()
+      const next = spreadFor(camera.aspect)
+      nodes.forEach(n => { n.position.x *= next / spread })
+      spread = next
       camera.updateProjectionMatrix()
       renderer.setSize(mount.clientWidth, mount.clientHeight)
     }

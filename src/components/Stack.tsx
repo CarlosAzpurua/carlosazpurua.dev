@@ -1,3 +1,4 @@
+import { useLang } from '../i18n'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionHeader from './SectionHeader'
 import styles from './Stack.module.css'
@@ -26,6 +27,7 @@ const GROUPS = [
 ]
 
 export default function Stack() {
+  const { t } = useLang()
   const { ref, visible } = useScrollReveal()
 
   return (
@@ -40,11 +42,11 @@ export default function Stack() {
             <div key={group.title} className={styles.card} style={{ transitionDelay: `${i * 0.06}s` }}>
               <h3 className={styles.group}>
                 <span className={styles.indicator} style={{ background: group.color }} />
-                {group.title}
+                {t(group.title)}
               </h3>
-              <p className={styles.desc}>{group.desc}</p>
+              <p className={styles.desc}>{t(group.desc)}</p>
               <ul className={styles.items}>
-                {group.items.map(item => <li key={item} className={styles.name}>{item}</li>)}
+                {group.items.map(item => <li key={item} className={styles.name}>{t(item)}</li>)}
               </ul>
             </div>
           ))}

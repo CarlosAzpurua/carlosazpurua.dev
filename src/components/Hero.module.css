@@ -1,9 +1,13 @@
 .hero {
   position: relative;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  overflow: hidden;
   padding: 0 2rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -167,16 +171,8 @@
   pointer-events: none;
 }
 .devImage {
-  width: 100%;
-  object-fit: cover;
   mask-image: linear-gradient(to top, transparent 0%, black 30%);
   -webkit-mask-image: linear-gradient(to top, transparent 0%, black 30%);
-}
-.imageBorder {
-  position: absolute;
-  inset: 0;
-  border-left: 1px solid var(--border);
-  pointer-events: none;
 }
 
 @keyframes fadeUp {
@@ -189,7 +185,7 @@
 }
 
 @media (max-width: 768px) {
-  .hero { padding: 0 1rem; }
+  .stage { padding: 0 1rem; }
   .imageWrap { display: none; }
   .inner { max-width: 100%; }
 }

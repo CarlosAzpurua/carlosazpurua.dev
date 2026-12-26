@@ -1,3 +1,4 @@
+import { useLang } from '../i18n'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionHeader from './SectionHeader'
 import SmartjobLogo from '../assets/logo_per_company/smart_job.png'
@@ -75,6 +76,7 @@ const EXPERIENCE: ExpItem[] = [
 ]
 
 function ExpRow({ item, index }: { item: ExpItem; index: number }) {
+  const { t } = useLang()
   const { ref, visible } = useScrollReveal(0.1)
   return (
     <div
@@ -87,12 +89,12 @@ function ExpRow({ item, index }: { item: ExpItem; index: number }) {
           {item.logo && <img src={item.logo} alt={`${item.company} logo`} className={styles.logo} />}
           <div className={styles.left}>
             <span className={styles.company}>{item.company}</span>
-            <span className={styles.period}>{item.period}</span>
+            <span className={styles.period}>{t(item.period)}</span>
           </div>
         </div>
         {item.badge && (
           <span className={`${styles.badge} ${styles[`badge_${item.badge.type}`]}`}>
-            {item.badge.label}
+            {t(item.badge.label)}
           </span>
         )}
       </div>
@@ -103,10 +105,10 @@ function ExpRow({ item, index }: { item: ExpItem; index: number }) {
       </div>
 
       <div className={styles.right}>
-        <h3 className={styles.role}>{item.role}</h3>
-        <p className={styles.desc}>{item.desc}</p>
+        <h3 className={styles.role}>{t(item.role)}</h3>
+        <p className={styles.desc}>{t(item.desc)}</p>
         <div className={styles.tags}>
-          {item.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
+          {item.tags.map(tag => <span key={tag} className={styles.tag}>{t(tag)}</span>)}
         </div>
       </div>
     </div>

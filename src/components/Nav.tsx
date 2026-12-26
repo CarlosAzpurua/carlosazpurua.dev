@@ -1,5 +1,7 @@
+import { useLang } from '../i18n'
 import { useEffect, useState } from 'react'
 import Logo from './Logo'
+import LangSwitch from './LangSwitch'
 import styles from './Nav.module.css'
 
 const LINKS = [
@@ -11,6 +13,7 @@ const LINKS = [
 ]
 
 export default function Nav() {
+  const { t } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -22,7 +25,7 @@ export default function Nav() {
 
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
-      <a href="#home" className={styles.logo}>
+      <a href="#home">
         <Logo size={34} />
       </a>
 
@@ -30,21 +33,23 @@ export default function Nav() {
         {LINKS.map(l => (
           <li key={l.id}>
             <a href={`#${l.id}`} onClick={() => setMenuOpen(false)}>
-              {l.label}
+              {t(l.label)}
             </a>
           </li>
         ))}
         <li>
           <a href="#contact" className={styles.cta} onClick={() => setMenuOpen(false)}>
-            Contact
+            {t('Contact')}
           </a>
         </li>
       </ul>
 
+      <LangSwitch />
+
       <button
         className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
         onClick={() => setMenuOpen(v => !v)}
-        aria-label="Toggle menu"
+        aria-label={t('Toggle menu')}
       >
         <span /><span /><span />
       </button>

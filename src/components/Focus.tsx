@@ -1,3 +1,4 @@
+import { useLang } from '../i18n'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import SectionHeader from './SectionHeader'
 import styles from './Focus.module.css'
@@ -21,6 +22,7 @@ const AREAS = [
 ]
 
 export default function Focus() {
+  const { t } = useLang()
   const { ref, visible } = useScrollReveal()
 
   return (
@@ -33,15 +35,15 @@ export default function Focus() {
         >
           {AREAS.map((area, i) => (
             <article key={area.title} className={styles.card} style={{ transitionDelay: `${i * 0.08}s` }}>
-              <h3 className={styles.title}>{area.title}</h3>
-              <p className={styles.desc}>{area.desc}</p>
+              <h3 className={styles.title}>{t(area.title)}</h3>
+              <p className={styles.desc}>{t(area.desc)}</p>
               {area.path ? (
-                <ol className={styles.path} aria-label="Career path">
-                  {area.path.map(step => <li key={step}>{step}</li>)}
+                <ol className={styles.path} aria-label={t('Career path')}>
+                  {area.path.map(step => <li key={step}>{t(step)}</li>)}
                 </ol>
               ) : (
                 <ul className={styles.points}>
-                  {area.points?.map(p => <li key={p}>{p}</li>)}
+                  {area.points?.map(p => <li key={p}>{t(p)}</li>)}
                 </ul>
               )}
             </article>

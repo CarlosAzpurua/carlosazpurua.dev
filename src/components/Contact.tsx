@@ -1,7 +1,9 @@
+import { useLang } from '../i18n'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import styles from './Contact.module.css'
 
 export default function Contact() {
+  const { t } = useLang()
   const { ref, visible } = useScrollReveal(0.1)
 
   return (
@@ -10,23 +12,22 @@ export default function Contact() {
         ref={ref as React.RefObject<HTMLDivElement>}
         className={`${styles.inner} ${visible ? styles.visible : ''}`}
       >
-        <span className={styles.eyebrow}>Let's connect</span>
+        <span className={styles.eyebrow}>{t("Let's connect")}</span>
 
         <h2 className={styles.headline}>
-          Let's build<br />
-          something<br />
-          <em>great</em>
+          {t("Let's build")}<br />
+          {t('something')}<br />
+          <em>{t('great')}</em>
           <span className={styles.acc}>.</span>
         </h2>
 
         <p className={styles.sub}>
-          Always happy to talk about web products, architecture and ideas worth
-          building. Fluent in English and Spanish.
+          {t('Always happy to talk about web products, architecture and ideas worth building. Fluent in English and Spanish.')}
         </p>
 
         <div className={styles.actions}>
           <a href="mailto:hola@carlosazpurua.dev" className={styles.btnPrimary}>
-            Get in touch ↗
+            {t('Get in touch ↗')}
           </a>
           <a
             href="https://www.linkedin.com/in/carlosazpurua"
