@@ -17,11 +17,6 @@
   border-bottom-color: var(--border);
 }
 
-.logo img {
-  height: 32px;
-  width: auto;
-}
-
 .links {
   display: flex;
   align-items: center;

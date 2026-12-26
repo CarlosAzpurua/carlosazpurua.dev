@@ -13,7 +13,7 @@ export default function Hero() {
       <div className={styles.inner}>
         <div className={styles.badge}>
           <span className={styles.dot} />
-          Available for new projects
+          Smartjob Ambassador · Argentina
         </div>
 
         <h1 className={styles.title}>
@@ -22,8 +22,9 @@ export default function Hero() {
         </h1>
 
         <p className={styles.sub}>
-          Sr. Software Engineer &amp; Web UI Developer
+          Sr. Fullstack Engineer · Web Products &amp; Architecture
         </p>
+        <p className={styles.extra}>Security-minded · AI-assisted</p>
         <p className={styles.tagline}>Think Twice, Code Once</p>
 
         <div className={styles.actions}>

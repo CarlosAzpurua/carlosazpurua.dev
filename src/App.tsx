@@ -2,6 +2,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import Stats from './components/Stats'
+import Focus from './components/Focus'
 import Stack from './components/Stack'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
@@ -23,14 +24,17 @@ export default function App() {
         {/* Stats */}
         <Stats />
 
-        {/* Tech stack grid */}
-        <Stack />
+        {/* AI and cybersecurity focus */}
+        <Focus />
 
         {/* Experience timeline */}
         <Experience />
 
         {/* Projects grid with real images */}
         <Projects />
+
+        {/* Tech stack by category */}
+        <Stack />
 
         {/* About + facts */}
         <About />

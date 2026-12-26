@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react'
-import { LOGO } from '../assets/images'
+import Logo from './Logo'
 import styles from './Nav.module.css'
 
-const LINKS = ['Stack', 'Experience', 'Projects', 'About']
+const LINKS = [
+  { label: 'What I Do', id: 'focus' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Stack', id: 'stack' },
+  { label: 'About', id: 'about' },
+]
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -17,14 +23,14 @@ export default function Nav() {
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
       <a href="#home" className={styles.logo}>
-        <img src={LOGO} alt="Charlie Tech" height={32} />
+        <Logo size={34} />
       </a>
 
       <ul className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
         {LINKS.map(l => (
-          <li key={l}>
-            <a href={`#${l.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-              {l}
+          <li key={l.id}>
+            <a href={`#${l.id}`} onClick={() => setMenuOpen(false)}>
+              {l.label}
             </a>
           </li>
         ))}

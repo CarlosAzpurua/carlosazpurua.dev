@@ -77,6 +77,12 @@
   margin-bottom: 6px;
   animation: fadeUp 0.7s ease 0.65s both;
 }
+.extra {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  animation: fadeUp 0.7s ease 0.7s both;
+}
 .tagline {
   font-family: var(--font-display);
   font-size: 13px;

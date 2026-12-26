@@ -1,7 +1,7 @@
 import styles from './Marquee.module.css'
 
 const ITEMS = [
-  'TypeScript', 'React', 'Next.js', 'Node.js', 'Three.js',
+  'TypeScript', 'React', 'Next.js', 'Node.js', 'Cybersecurity', 'AI Agents', 'Three.js',
   'Svelte', 'Gatsby', 'Tailwind CSS', 'Storybook', 'MongoDB',
   'Jest', 'Express', 'Heroku', 'Clean Architecture', 'Design Systems',
 ]

@@ -10,7 +10,7 @@ export default function Contact() {
         ref={ref as React.RefObject<HTMLDivElement>}
         className={`${styles.inner} ${visible ? styles.visible : ''}`}
       >
-        <span className={styles.eyebrow}>Available for new projects</span>
+        <span className={styles.eyebrow}>Let's connect</span>
 
         <h2 className={styles.headline}>
           Let's build<br />
@@ -20,12 +20,12 @@ export default function Contact() {
         </h2>
 
         <p className={styles.sub}>
-          Open to senior roles, tech lead opportunities, and challenging product
-          challenges. Fluent in English and Spanish.
+          Always happy to talk about web products, architecture and ideas worth
+          building. Fluent in English and Spanish.
         </p>
 
         <div className={styles.actions}>
-          <a href="mailto:nivazpurua@gmail.com" className={styles.btnPrimary}>
+          <a href="mailto:hola@carlosazpurua.dev" className={styles.btnPrimary}>
             Get in touch ↗
           </a>
           <a

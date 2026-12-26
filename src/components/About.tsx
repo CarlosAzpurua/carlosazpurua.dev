@@ -4,10 +4,11 @@ import { IMG_IMPROVE } from '../assets/images'
 import styles from './About.module.css'
 
 const FACTS = [
+  { label: 'Cybersecurity & AI', value: 'Advanced Certification in Cybersecurity', sub: 'Instituto Tecnológico de Buenos Aires (ITBA) · May – Dec 2026' },
   { label: 'Education', value: 'Higher Technician, Industrial Engineering', sub: 'Universidad Tecnológica del Centro (UNITEC)' },
   { label: 'Certificate', value: 'Data Science & Engineering', sub: 'Acámica' },
   { label: 'Languages', value: 'English (Fluent) · Spanish (Native)' },
-  { label: 'Focus', value: 'Web UI · Clean Architecture · Design Systems · Team Leadership · AI Products' },
+  { label: 'Focus', value: 'AI Agents · Secure Architecture · Web UI · Design Systems · Team Leadership' },
   { label: 'Passions', value: 'Technology · Physics · Anime' },
 ]
 
@@ -18,7 +19,7 @@ export default function About() {
   return (
     <section id="about" className={styles.section}>
       <div className={styles.container}>
-        <SectionHeader num="04" title="About" />
+        <SectionHeader num="05" title="About" />
 
         <div className={styles.grid}>
           <div

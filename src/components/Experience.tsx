@@ -22,10 +22,10 @@ const EXPERIENCE: ExpItem[] = [
   {
     company: 'Smartjob',
     period: 'Current',
-    role: 'Sr. Fullstack Engineer',
-    desc: 'Building the full visual product and fast shipping system for Falabella — one of Latin America\'s largest retail groups. End-to-end ownership of the e-commerce frontend architecture.',
-    tags: ['React', 'TypeScript', 'E-commerce', 'Fast Shipping'],
-    badge: { label: 'Active', type: 'current' },
+    role: 'Sr. Fullstack Engineer · Smartjob Ambassador, Argentina',
+    desc: 'Building the full visual product and fast shipping system for Falabella — one of Latin America\'s largest retail groups. End-to-end ownership of the e-commerce frontend architecture. Appointed Smartjob Ambassador in December 2026: the company\'s representative in Argentina, supporting whatever it needs in the country. I also drive the adoption of AI agents with engineering best practices.',
+    tags: ['React', 'TypeScript', 'E-commerce', 'AI Agents', 'Ambassador'],
+    badge: { label: 'Ambassador', type: 'current' },
     logo: SmartjobLogo,
   },
   {
