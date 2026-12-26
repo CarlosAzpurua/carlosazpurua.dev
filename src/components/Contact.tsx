@@ -25,7 +25,7 @@ export default function Contact() {
         </p>
 
         <div className={styles.actions}>
-          <a href="mailto:hello@charlietech.dev" className={styles.btnPrimary}>
+          <a href="mailto:nivazpurua@gmail.com" className={styles.btnPrimary}>
             Get in touch ↗
           </a>
           <a

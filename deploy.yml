@@ -1,0 +1,73 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag o commit a publicar (ej. v1.0.0). Vacio = ultimo de main"
+        required: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Registrar la version publicada
+        id: version
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          printf '{"commit":"%s","built":"%s"}\n' "$sha" "$(date -u +%FT%TZ)" > dist/version.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar que el dominio sirve la version nueva
+        env:
+          SHA: ${{ needs.build.outputs.sha }}
+          SITE: https://www.carlosazpurua.dev
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "$SITE/version.json?i=$i" | grep -q "$SHA"; then
+              curl -fsS -o /dev/null "$SITE/"
+              echo "OK: $SITE sirve $SHA"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "El dominio no muestra la version $SHA"
+          exit 1

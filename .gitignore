@@ -1,3 +1,8 @@
 node_modules
 dist
 .env
+
+# macOS y caches
+._*
+.DS_Store
+.vite/
