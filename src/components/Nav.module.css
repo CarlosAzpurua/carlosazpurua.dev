@@ -72,7 +72,7 @@
 .burgerOpen span:nth-child(2) { opacity: 0; }
 .burgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .burger { display: flex; }
   .links {
     position: fixed;

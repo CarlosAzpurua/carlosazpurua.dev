@@ -65,12 +65,12 @@
 
 .fact {
   padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border);
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
-.fact:first-child { border-top: 1px solid var(--border); }
+.fact + .fact { border-top: 1px solid var(--border); }
+.fact:first-child { padding-top: 0; }
 .sideCol.visible .fact { opacity: 1; transform: none; }
 
 .factLabel {

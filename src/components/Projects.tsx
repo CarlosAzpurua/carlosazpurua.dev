@@ -139,7 +139,7 @@ export default function Projects() {
         <SectionHeader
           num="03"
           title="Selected Projects"
-          subtitle="11 projects delivered across 6 companies. Here are the most defining ones."
+          subtitle="12 projects delivered across 6 companies. Here are the most defining ones."
         />
         <div className={styles.grid}>
           {PROJECTS.map((p, i) => (

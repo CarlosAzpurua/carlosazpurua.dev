@@ -7,6 +7,6 @@
 .switch button:hover { color: var(--text); }
 .switch button.active { background: var(--violet); color: #fff; }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .switch { margin-left: auto; margin-right: 14px; }
 }

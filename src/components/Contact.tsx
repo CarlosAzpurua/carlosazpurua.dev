@@ -22,7 +22,7 @@ export default function Contact() {
         </h2>
 
         <p className={styles.sub}>
-          {t('Always happy to talk about web products, architecture and ideas worth building. Fluent in English and Spanish.')}
+          {t('Always happy to talk about web products, architecture or that idea you have in mind. Fluent in English and Spanish.')}
         </p>
 
         <div className={styles.actions}>

@@ -4,7 +4,7 @@ import styles from './Stats.module.css'
 
 const STATS = [
   { num: '7+', label: 'Years of\nexperience' },
-  { num: '11',  label: 'Projects\ndelivered' },
+  { num: '12',  label: 'Projects\ndelivered' },
   { num: '7',  label: 'Max team\nsize led' },
   { num: '6',  label: 'Companies\nworked with' },
 ]

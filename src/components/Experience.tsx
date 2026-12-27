@@ -32,7 +32,7 @@ const EXPERIENCE: ExpItem[] = [
   {
     company: 'Globant',
     period: 'Previous',
-    role: 'Sr. Fullstack Engineer — Tech Lead',
+    role: 'Sr. Fullstack Engineer · Tech Lead',
     desc: 'Led the security codebase for Red Sea Global. Drove Storybook adoption and internal component library creation to support the system architect and unify design system standards across teams.',
     tags: ['React', 'Storybook', 'Design Systems', 'Leadership'],
     badge: { label: 'Tech Lead', type: 'lead' },
@@ -49,7 +49,7 @@ const EXPERIENCE: ExpItem[] = [
   {
     company: 'Genium',
     period: 'Previous',
-    role: 'Fullstack Engineer → Tech Lead',
+    role: 'Fullstack Engineer · Tech Lead',
     desc: 'Led base architecture for Hivemapper (crypto + maps with Gatsby). First tech lead role guiding 5 engineers on GoodVets — a US enterprise veterinary platform. Co-built Fiverr\'s component library alongside industry leaders.',
     tags: ['Gatsby', 'Crypto', 'Component Libraries', 'Team Lead ×5'],
     badge: { label: 'First Lead', type: 'first' },
