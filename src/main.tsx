@@ -1,13 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './consoleNotice'
 import App from './App'
-import { LangProvider } from './i18n'
+import { SettingsProvider } from './settings'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <LangProvider>
+    <SettingsProvider>
       <App />
-    </LangProvider>
+    </SettingsProvider>
   </StrictMode>
 )

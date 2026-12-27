@@ -1,5 +1,5 @@
-Hand gestures (hand-up, hand-front): Fluent Emoji, https://github.com/microsoft/fluentui-emoji
-Colours adjusted to match the character.
+Hand gestures and sunglasses (hand-up, hand-front, sunglasses): Fluent Emoji, https://github.com/microsoft/fluentui-emoji
+Hand colours adjusted to match the character.
 
     MIT License
 

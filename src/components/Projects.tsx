@@ -92,25 +92,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <article
       ref={ref as React.RefObject<HTMLElement>}
       className={`${styles.card} ${visible ? styles.visible : ''}`}
-      style={{ transitionDelay: `${(index % 3) * 0.08}s` }}
+      style={{ transitionDelay: `${(index % 3) * 0.08}s`, '--accent': project.accent } as React.CSSProperties}
     >
       <a href={`https://${project.url}`} target="_blank" rel="noopener noreferrer">
 
         <div className={styles.imgWrap}>
           <img src={project.img} alt={project.name} className={styles.img} />
-          <div className={styles.imgOverlay} style={{ background: `${project.accent}18` }} />
+          <div className={styles.imgOverlay} />
           <span className={styles.idx}>{project.index}</span>
         </div>
 
         <div className={styles.body}>
           <div className={styles.meta}>
             <span className={styles.company}>{project.company}</span>
-            <span
-              className={styles.urlBadge}
-              style={{ color: project.accent, borderColor: `${project.accent}30` }}
-            >
-              {project.url}
-            </span>
+            <span className={styles.urlBadge}>{project.url}</span>
           </div>
 
           <h3 className={styles.name}>{project.name}</h3>
@@ -123,10 +118,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        <div
-          className={styles.accentLine}
-          style={{ background: project.accent }}
-        />
+        <div className={styles.accentLine} />
       </a>
     </article>
   )

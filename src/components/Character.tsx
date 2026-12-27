@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useLang } from '../i18n'
+import { useSettings } from '../settings'
 import base from '../assets/character/base.webp'
 import head from '../assets/character/head.webp'
 import fingerA from '../assets/character/finger-a.webp'
 import fingerB from '../assets/character/finger-b.webp'
-// Two poses of one hand, from Fluent Emoji by Microsoft (MIT, see public/third-party-licenses.txt)
+// Two poses of one hand and the sunglasses, from Fluent Emoji by Microsoft (MIT, see public/third-party-licenses.txt)
 import handUp from '../assets/character/hand-up.webp'
 import handFront from '../assets/character/hand-front.webp'
+import sunglasses from '../assets/character/sunglasses.webp'
 import styles from './Character.module.css'
 
 // Every layer shares one 592×450 canvas
@@ -20,10 +22,13 @@ const LENGTH = 4400
 const TOUCH = 1150
 
 export default function Character({ className }: { className?: string }) {
-  const { changes, clickedAt, applyLang, t } = useLang()
+  const { picked, change, applyPicked } = useSettings()
+  const { t } = useLang()
+  const { count: changes, kind, clickedAt } = change
+  const light = picked.theme === 'light'
   const wrap = useRef<HTMLDivElement>(null)
-  const apply = useRef(applyLang)
-  apply.current = applyLang
+  const apply = useRef(applyPicked)
+  apply.current = applyPicked
   const clicked = useRef(clickedAt)
   clicked.current = clickedAt
 
@@ -56,9 +61,12 @@ export default function Character({ className }: { className?: string }) {
     }
   }, [changes])
 
+  const glassesMove = changes > 0 && kind === 'theme' ? (light ? styles.putOn : styles.takeOff) : ''
+  const thought = kind === 'lang' ? 'There we go!' : light ? "Whoa, that's bright!" : 'Ahh, easy on the eyes.'
+
   return (
     // A new key on every pick restarts the animation
-    <div ref={wrap} key={changes} className={`${styles.wrap} ${changes > 0 ? styles.playing : ''}`}>
+    <div ref={wrap} key={changes} className={`${styles.wrap} ${changes > 0 ? styles.playing : ''} ${glassesMove}`}>
       <svg viewBox="0 0 592 450" className={`${styles.scene} ${className ?? ''}`} role="img" aria-label="Developer">
         <defs>
           <clipPath id="behindLaptop">
@@ -88,6 +96,12 @@ export default function Character({ className }: { className?: string }) {
             <ellipse cx="339.6" cy="89.2" rx="2.9" ry="3.7" />
             <ellipse cx="351.7" cy="89.2" rx="3.3" ry="3.9" />
           </g>
+          <g className={`${styles.glasses} ${light ? styles.on : ''}`}>
+            <g transform="rotate(-3 346 89)">
+              <path d="M357 86.6Q370 84.6 381 84.8" stroke="#4b3a86" strokeWidth="2" strokeLinecap="round" fill="none" />
+              <image href={sunglasses} x="329.3" y="73.3" width="33" height="33" />
+            </g>
+          </g>
         </g>
       </svg>
 
@@ -95,7 +109,7 @@ export default function Character({ className }: { className?: string }) {
         <>
           <span className={styles.ripple} aria-hidden="true"><i /><i /><i /></span>
           <p className={styles.bubble} role="status">
-            {t('There we go!')}
+            {t(thought)}
           </p>
         </>
       )}

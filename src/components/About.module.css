@@ -36,7 +36,7 @@
   height: 400px;
   object-fit: cover;
   border: 1px solid var(--border);
-  filter: brightness(0.65) saturate(0.7);
+  filter: var(--photo-dim);
 }
 .imgCaption {
   display: flex;

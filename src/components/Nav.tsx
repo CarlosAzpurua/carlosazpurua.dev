@@ -2,6 +2,7 @@ import { useLang } from '../i18n'
 import { useEffect, useState } from 'react'
 import Logo from './Logo'
 import LangSwitch from './LangSwitch'
+import ThemeSwitch from './ThemeSwitch'
 import styles from './Nav.module.css'
 
 const LINKS = [
@@ -10,6 +11,7 @@ const LINKS = [
   { label: 'Projects', id: 'projects' },
   { label: 'Stack', id: 'stack' },
   { label: 'About', id: 'about' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 export default function Nav() {
@@ -37,13 +39,9 @@ export default function Nav() {
             </a>
           </li>
         ))}
-        <li>
-          <a href="#contact" className={styles.cta} onClick={() => setMenuOpen(false)}>
-            {t('Contact')}
-          </a>
-        </li>
       </ul>
 
+      <ThemeSwitch />
       <LangSwitch />
 
       <button

@@ -1,5 +1,22 @@
 import { useEffect, useRef, useCallback } from 'react'
 import * as THREE from 'three'
+import { useSettings, type Settings } from '../settings'
+
+type RGB = [number, number, number]
+
+interface Palette {
+  nodes: [violet: RGB, cyan: RGB, pink: RGB]
+  /** Long lines fade into this colour */
+  fade: RGB
+  lineOpacity: number
+}
+
+const rgb = (hex: string) => new THREE.Color(hex).toArray() as RGB
+
+const PALETTES: Record<Settings['theme'], Palette> = {
+  dark: { nodes: [[0.48, 0.43, 1], [0, 0.83, 1], [1, 0.3, 0.55]], fade: [0, 0, 0], lineOpacity: 0.35 },
+  light: { nodes: [rgb('#5A4AE3'), rgb('#0089AE'), rgb('#C81E63')], fade: rgb('#F6F5FB'), lineOpacity: 0.45 },
+}
 
 interface NeuralNode {
   position: THREE.Vector3
@@ -20,6 +37,9 @@ const MOUSE_REPEL_RADIUS = 2.5
 const MOUSE_FORCE = 0.8
 
 export default function NeuralCanvas() {
+  const { theme } = useSettings().applied
+  const paletteRef = useRef(PALETTES[theme])
+  paletteRef.current = PALETTES[theme]
   const mountRef = useRef<HTMLDivElement>(null)
   const mouseRef = useRef({ nx: 0, ny: 0 })
   const frameRef = useRef<number>(0)
@@ -82,16 +102,14 @@ export default function NeuralCanvas() {
       pointPositions[i * 3 + 1] = n.position.y
       pointPositions[i * 3 + 2] = n.position.z
 
-      // Alternate violet / cyan / pink
-      const r = Math.random()
-      if (r < 0.5) {
-        pointColors[i * 3] = 0.48; pointColors[i * 3 + 1] = 0.43; pointColors[i * 3 + 2] = 1.0  // violet
-      } else if (r < 0.8) {
-        pointColors[i * 3] = 0.0;  pointColors[i * 3 + 1] = 0.83; pointColors[i * 3 + 2] = 1.0  // cyan
-      } else {
-        pointColors[i * 3] = 1.0;  pointColors[i * 3 + 1] = 0.30; pointColors[i * 3 + 2] = 0.55 // pink
-      }
     })
+
+    // Mostly violet, some cyan, a few pink
+    const nodeColor = nodes.map(() => {
+      const r = Math.random()
+      return r < 0.5 ? 0 : r < 0.8 ? 1 : 2
+    })
+    let painted: Palette | null = null
 
     pointGeo.setAttribute('position', new THREE.BufferAttribute(pointPositions, 3))
     pointGeo.setAttribute('color', new THREE.BufferAttribute(pointColors, 3))
@@ -117,7 +135,7 @@ export default function NeuralCanvas() {
 
     const lineMat = new THREE.LineSegments(
       lineGeo,
-      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.35 })
+      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true })
     )
     scene.add(lineMat)
 
@@ -146,6 +164,14 @@ export default function NeuralCanvas() {
     const animate = () => {
       frameRef.current = requestAnimationFrame(animate)
       const t = clock.getElapsedTime()
+
+      const palette = paletteRef.current
+      if (painted !== palette) {
+        painted = palette
+        nodeColor.forEach((c, i) => pointColors.set(palette.nodes[c], i * 3))
+        pointGeo.attributes.color.needsUpdate = true
+        lineMat.material.opacity = palette.lineOpacity
+      }
 
       // Mouse world position
       const mx = mouseRef.current.nx * VIEW_Y * camera.aspect
@@ -200,16 +226,13 @@ export default function NeuralCanvas() {
             linePositions[base + 3] = nodes[j].position.x
             linePositions[base + 4] = nodes[j].position.y
             linePositions[base + 5] = nodes[j].position.z
-            // Violet to cyan gradient along distance
-            const vc = [0.48 * alpha, 0.43 * alpha, 1.0 * alpha]
-            const cc = [0.0 * alpha, 0.83 * alpha, 1.0 * alpha]
+            // Violet to cyan along the distance, fading out as the line stretches
             const blend = d / CONNECTION_DISTANCE
-            lineColors[base]     = vc[0] * (1-blend) + cc[0] * blend
-            lineColors[base + 1] = vc[1] * (1-blend) + cc[1] * blend
-            lineColors[base + 2] = vc[2] * (1-blend) + cc[2] * blend
-            lineColors[base + 3] = lineColors[base]
-            lineColors[base + 4] = lineColors[base + 1]
-            lineColors[base + 5] = lineColors[base + 2]
+            const [violet, cyan] = palette.nodes
+            for (let k = 0; k < 3; k++) {
+              const tint = violet[k] * (1 - blend) + cyan[k] * blend
+              lineColors[base + k] = lineColors[base + 3 + k] = tint * alpha + palette.fade[k] * (1 - alpha)
+            }
             lineCount++
           }
         }

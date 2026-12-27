@@ -1,13 +1,15 @@
-import { useLang, type Lang } from '../i18n'
+import { useLang } from '../i18n'
+import { centerOf, useSettings, type Settings } from '../settings'
 import styles from './LangSwitch.module.css'
 
-const OPTIONS: { lang: Lang; short: string; name: string }[] = [
+const OPTIONS: { lang: Settings['lang']; short: string; name: string }[] = [
   { lang: 'en', short: 'EN', name: 'English' },
   { lang: 'es', short: 'ES', name: 'Español' },
 ]
 
 export default function LangSwitch() {
-  const { picked, pickLang, t } = useLang()
+  const { picked, pick } = useSettings()
+  const { t } = useLang()
   return (
     <div className={styles.switch} role="group" aria-label={t('Language')}>
       {OPTIONS.map(o => (
@@ -16,12 +18,9 @@ export default function LangSwitch() {
           type="button"
           lang={o.lang}
           aria-label={o.name}
-          aria-pressed={picked === o.lang}
-          className={picked === o.lang ? styles.active : ''}
-          onClick={e => {
-            const r = e.currentTarget.getBoundingClientRect()
-            pickLang(o.lang, { x: r.left + r.width / 2, y: r.top + r.height / 2 })
-          }}
+          aria-pressed={picked.lang === o.lang}
+          className={picked.lang === o.lang ? styles.active : ''}
+          onClick={e => pick({ lang: o.lang }, centerOf(e.currentTarget))}
         >
           {o.short}
         </button>

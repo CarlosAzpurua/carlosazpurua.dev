@@ -1,0 +1,15 @@
+.button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 1.25rem;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.button:hover { color: var(--text); background: var(--violet-dim); }
+
+@media (max-width: 1060px) {
+  .button { margin-left: auto; }
+}

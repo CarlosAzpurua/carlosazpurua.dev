@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Before the first paint, so a saved light mode never flashes dark
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Charlie Tech — Sr. Fullstack Engineer building web products end to end. Think Twice, Code Once." />
     <title>Charlie Tech · Sr. Fullstack Engineer</title>

@@ -31,6 +31,8 @@
 }
 
 :root {
+  color-scheme: dark;
+
   /* Core palette */
   --bg:          #07080F;
   --bg2:         #0D0E1A;
@@ -54,10 +56,43 @@
   --lime:        #C9F14E;
   --lime-dim:    rgba(201, 241, 78, 0.12);
 
+  /* Logos and pictures */
+  --img-dim:     brightness(0.7) saturate(0.8);
+  --photo-dim:   brightness(0.65) saturate(0.7);
+  --accent-share: 100%; /* how much of a project's own colour its text keeps */
+
   /* Typography */
   --font-display: RaphenMadam, TitleAccents, 'Georgia', serif;
   --font-title:   'Cantarell', system-ui, sans-serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+/* Light mode: off-white tinted with the brand violet, and deeper accents so text stays readable */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg:          #F6F5FB;
+  --bg2:         #FFFFFF;
+  --bg3:         #EFEDF9;
+
+  --border:      rgba(74, 60, 170, 0.14);
+  --border-md:   rgba(74, 60, 170, 0.26);
+
+  --text:        #17162B;
+  --muted:       #55536E;
+
+  --violet:      #5A4AE3;
+  --violet-dim:  rgba(90, 74, 227, 0.12);
+  --cyan:        #00708F;
+  --cyan-dim:    rgba(0, 112, 143, 0.12);
+  --pink:        #C81E63;
+  --pink-dim:    rgba(200, 30, 99, 0.1);
+  --lime:        #4F7000;
+  --lime-dim:    rgba(79, 112, 0, 0.12);
+
+  --img-dim:     none;
+  --photo-dim:   none;
+  --accent-share: 50%;
 }
 
 html {
@@ -85,6 +120,6 @@ a { color: inherit; text-decoration: none; }
 button { cursor: pointer; font-family: inherit; border: none; background: none; }
 img { display: block; max-width: 100%; }
 
-/* Page-wide changes are uncovered by a circle (see i18n/reveal.ts) */
+/* Page-wide changes are uncovered by a circle (see settings/reveal.ts) */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -35,11 +35,12 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
-  filter: brightness(0.7) saturate(0.8);
+  filter: var(--img-dim);
 }
 .imgOverlay {
   position: absolute;
   inset: 0;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .idx {
   position: absolute;
@@ -48,7 +49,14 @@
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255, 255, 255, 0.4);
+}
+/* full-colour pictures need a backing behind the number */
+:global([data-theme='light']) .idx {
+  color: #fff;
+  background: rgba(23, 22, 43, 0.55);
+  padding: 1px 6px;
+  border-radius: 2px;
 }
 
 .body {
@@ -75,7 +83,8 @@
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.04em;
-  border: 1px solid;
+  color: color-mix(in srgb, var(--accent) var(--accent-share), black);
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   padding: 2px 7px;
   border-radius: 2px;
 }
@@ -116,6 +125,7 @@
   position: absolute;
   bottom: 0; left: 0; right: 0;
   height: 2px;
+  background: var(--accent);
   opacity: 0;
   transition: opacity 0.25s;
 }
